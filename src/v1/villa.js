@@ -1,5 +1,5 @@
 // ARCHITECTURE. Plot 19 x 63 m: x -9.5..9.5 (west..east), z 0 (street, north) .. 63 (grove, south).
-import { FL, CE, WC, BF } from '../levels.js'; import { street, stairs, belvedere, lodge } from '../common.js';
+import { FL, CE, WC, BF } from '../levels.js'; import { street, entry, stairs, belvedere, lodge } from '../common.js';
 export const ROOMS = [ // name, x0,z0,x1,z1 (for labels and area schedule)
   ['Carport', -9.25, .5, -3.4, 7.6], ["Caretaker's lodge", 4.6, .3, 9.25, 7.3], ['Olive court', 2.9, 7.6, 9.25, 13], ['Foyer', -1.9, 13.3, 2.2, 16.6], ['Guest WC', -4, 13.3, -2, 14.95], ['Laundry', -8.1, 13.3, -4.1, 14.95],
   ['Kitchen', -6.6, 16.45, -1.3, 25], ['Living', 2.2, 14.9, 8.1, 25], ['Dining', -1.3, 18.5, 1.6, 25], ['Master suite 3', -6.6, 25.2, -1.5, 31.9], ['Master suite 2', -6.6, 32.1, -1.5, 38.8], ['Primary suite', -6.6, 39, -1.5, 45.8], ['Pool', 3, 29.6, 7, 44.6], ['Jacuzzi', 3, 44.6, 5.8, 47.4], ['Sauna & spa', 2.2, 48.2, 8.5, 51.4], ['Fire garden', -8, 48.6, 1, 53], ['Grove (10 m)', -9.25, 53, 9.25, 63],
@@ -23,21 +23,6 @@ function site(k) {
     k.box('plaster', -9.5, -.3, 0, -9.25, 2.75, 63.25, { ...cap, d: .8 });
     k.box('plaster', 9.25, -.3, 0, 9.5, 2.75, 27.6, { ...cap, d: .8 }); k.box('trav', 9.2, -.3, 27.6, 9.5, 3.05, 47.4, { f: { top: 'trav', bottom: 0 } }); k.box('plaster', 9.25, -.3, 47.4, 9.5, 2.75, 63.25, { ...cap, d: .8 });
     k.box('plaster', -9.25, -.3, 63, 9.25, 2.75, 63.25, { ...cap, d: .8 });
-  });
-}
-function entry(k) {
-  k.in('out', 'base', () => {
-    // floating travertine slabs through gravel
-    for (let i = 0; i < 7; i++) k.box('terrace', .1, -.1, .7 + i * 1.18, 2.3, .07, 1.72 + i * 1.18, { f: { bottom: 0 } });
-    for (let i = 0; i < 2; i++) k.box('terrace', -.2, -.1, 8.95 + i * .42, 2.6, .15 * (i + 1), 9.75 + i * .42, { f: { bottom: 0 } });
-    k.box('terrace', -.55, -.1, 9.79, 2.9, FL, 13, { f: { bottom: 0 } });
-    // reflecting pool
-    const r = { f: { bottom: 0 } }; k.box('stonedark', -9.25, -.3, 8.55, -.55, .42, 8.8, r); k.box('stonedark', -.8, -.3, 8.8, -.55, .42, 12.75, r); k.box('stonedark', -9.25, -.3, 8.8, -.8, .06, 12.75, { f: { bottom: 0, n: 0, s: 0, e: 0, w: 0 } }); k.box('stonedark', -8.6, -.3, 12.75, -.55, .42, 13, r); k.box('river', -9.25, -.3, 12.75, -8.6, .42, 13, r);
-    k.water.push([-9.25, 8.8, -.8, 12.75]);
-    for (const x of [-7.6, -5.4, -3.2]) k.lamp(x, .3, 12.3, 1.6, { dir: [0, .85, .5], cone: 70 });
-    // olive court: raised bed cut from the same travertine
-    k.box('trav', 3.9, -.3, 9.0, 8.1, .5, 9.18, r); k.box('trav', 3.9, -.3, 11.7, 8.1, .5, 11.88, r); k.box('trav', 3.9, -.3, 9.18, 4.08, .5, 11.7, r); k.box('trav', 7.92, -.3, 9.18, 8.1, .5, 11.7, r); k.box('soil', 4.08, .1, 9.18, 7.92, .42, 11.7, { f: { bottom: 0, side: 0 } });
-    k.strip('x', 3.95, 8.05, 0, .02, 8.96, .35); k.lamp(5.2, .6, 11.3, 3.6, { dir: [.15, .9, -.35], cone: 60 }); k.lamp(7.0, .6, 9.6, 3.2, { dir: [-.25, .9, .2], cone: 60 }); k.lamp(6, .6, 12.6, 2.6, { dir: [0, .8, .6], cone: 75 });
   });
 }
 function living(k) {

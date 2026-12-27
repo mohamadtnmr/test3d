@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node tools/pack.mjs && vite",
+    "build": "node tools/pack.mjs && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

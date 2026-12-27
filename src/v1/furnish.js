@@ -1,5 +1,5 @@
 // FURNISHING, plan 1.
-import { FL, CE, WC } from '../levels.js'; import { BEDS } from './villa.js'; import { sofa, armchair, diningChair, stool, table, drum, lampTable, lampFloor, globe, art, rug, pot, plant, branches, bookrow, piano, toilet, tub, bed, furnishBelvedere, sunbed, parasol, furnishLodge } from '../pieces.js';
+import { FL, CE, WC } from '../levels.js'; import { BEDS } from './villa.js'; import { sofa, armchair, diningChair, stool, table, drum, lampTable, lampFloor, globe, art, rug, pot, plant, branches, bookrow, piano, toilet, tub, bed, furnishBelvedere, sunbed, parasol, furnishLodge, furnishLiving } from '../pieces.js';
 const PI = Math.PI, H = PI / 2;
 function kitchen(k) {
   k.in('liv', 'house', () => {
@@ -19,29 +19,8 @@ function kitchen(k) {
     k.b('bronze', -3.95, CE - .5, 19.5, -3.85, CE - .47, 22.3); k.b('led', -3.945, CE - .505, 19.5, -3.855, CE - .5, 22.3); for (const z of [19.7, 22.1]) k.rod('bronze', [-3.9, CE - .47, z], [-3.9, CE, z], .004); for (const z of [19.8, 20.5, 21.2, 21.9]) k.lamp(-3.9, CE - .53, z, 1.5, { dir: [0, -1, 0], cone: 70 });
   });
 }
-function living(k) {
+function laundry(k) {
   k.in('liv', 'house', () => {
-    // sunken lounge
-    k.at(5.15, 0, 20.8, 0, () => rug(k, 0, 3.9, 2.7)); k.at(5.25, 0, 18.75, 0, () => sofa(k, 4.0, { n: 4, arms: '', pil: [[-1.6, 'rust', .25], [-1.2, 'sand', .1], [1.55, 'olivecl', -.25], [.3, 'linen', .1]], throw: .55 })); k.at(5.25, 0, 22.85, PI, () => sofa(k, 4.0, { n: 4, arms: '', pil: [[-1.55, 'olivecl', .25], [1.2, 'sand', -.1], [1.6, 'rust', -.25]] }));
-    k.at(5.0, .018, 20.65, 0, () => drum(k, 'trav', .56, .33)); k.at(5.75, .018, 21.35, 0, () => drum(k, 'blackoak', .33, .42)); k.model('wooden_bowl_02', 5.75, .438, 21.35, { s: 1.5 }); k.model('chess_set', 4.95, .348, 20.62, { ry: .5, s: .72 }); k.model('ceramic_vase_02', 5.35, .348, 20.86, { s: .55 });
-    k.model('ceramic_vase_03', 7.72, 1.36, 19.2, { s: .9 }); k.model('brass_vase_01', 7.74, 1.36, 22.75, { s: .75 }); k.at(7.97, 2.35, 21, -H, () => art(k, 1, 2.5, 1.25));
-    // behind the sofa
-    k.model('modern_wooden_cabinet', 5.2, FL, 17.55, { ry: PI, s: .95 }); k.collide(4.0, FL, 17.3, 6.4, 1.1, 17.85); k.at(4.4, FL + .645, 17.55, 0, () => lampTable(k, .58, .2)); k.model('marble_bust_01', 5.3, FL + .645, 17.55, { ry: PI, s: .95 }); k.at(6.05, FL + .645, 17.55, 0, () => { k.lathe('stonedark', 0, 0, 0, [[0, 0], [.08, 0], [.13, .12], [.08, .26], [.05, .28], [.04, .27]]); k.at(0, .24, 0, 0, () => branches(k, .7, 'leaf', 11)); });
-    piano(k); k.at(2.55, FL, 17.3, 2.2, () => armchair(k, 'cognac', {})); k.at(2.6, FL, 24.35, 2.3, () => armchair(k, 'boucle', { pil: 'rust' }));
-    k.at(7.55, FL, 24.35, 0, () => { pot(k, 'travdark', .27, .5); k.model('pachira_aquatica_01', -.0, .42, 0, { n: ['pachira_aquatica_01_bark_d', 'pachira_aquatica_01_leaves_d'], s: 1.15 }); }); k.at(7.5, FL, 15.2, 0, () => { pot(k, 'stonedark', .27, .46); k.model('pachira_aquatica_01', 0, .38, 0, { n: ['pachira_aquatica_01_bark_c', 'pachira_aquatica_01_leaves_c'], s: 1.4 }); });
-    // dining
-    k.at(-.15, FL, 21.3, 0, () => { rug(k, 1, 2.5, 4.1); table(k, 1.08, 3.3, .75); for (const z of [-1.15, -.39, .37, 1.13]) { k.at(-.78, 0, z, H, () => diningChair(k, 'sand')); k.at(.78, 0, z, -H, () => diningChair(k, 'sand')); }
-      k.at(0, .75, .1, 0, () => { k.lathe('ceramic', 0, 0, 0, [[0, 0], [.09, 0], [.15, .1], [.13, .2], [.06, .25], [.065, .27], [.05, .27]]); k.at(0, .24, 0, 0, () => branches(k, .7, 'leaf', 21)); }); for (const [x, z] of [[-.02, -.75], [.03, 1.0]]) k.lathe('blackoak', x, .75, z, [[0, 0], [.05, 0], [.17, .05], [.18, .06], [.16, .06], [.04, .015], [0, .015]]);
-      const G = [[-.1, -1.2, 1.72], [.12, -.72, 2.0], [-.08, -.25, 1.66], [.1, .25, 1.95], [-.1, .75, 1.7], [.08, 1.2, 1.9]]; k.b('bronze', -.04, CE - FL - .03, -1.4, .04, CE - FL, 1.4); G.forEach(([x, z, y]) => { k.at(x * .3, 0, z, 0, () => globe(k, y, CE - FL, .115)); k.lamp(x * .3, y - .13, z, .85); }); });
-    // foyer
-    k.at(-1.55, FL, 14.6, H, () => { k.b('walnut', -.6, .3, -.17, .6, .36, .17); k.b('walnut', -.6, 0, -.17, -.55, .3, .17); k.b('walnut', .55, 0, -.17, .6, .3, .17); k.cushion('cognac', 0, .4, 0, 1.16, .1, .33, { puff: .3 }); k.collide(-.6, 0, -.17, .6, .45, .17); }); k.at(-1.88, 2.2, 14.35, H, () => art(k, 0, .8, 1.07));
-    k.at(1.0, FL, 14.9, 0, () => rug(k, 1, 1.6, 2.4)); k.at(1.98, FL, 16.0, 0, () => { k.lathe('stonedark', 0, 0, 0, [[0, 0], [.16, 0], [.16, .95], [0, .95]], { seg: 4 }); k.model('horse_statue_01', 0, .95, 0, { s: 2.3, ry: .6 }); });
-    // garden under the stair
-    const P = [['fern_02', 'fern_02_b', 3.0, 13.95, 1], ['calathea_orbifolia_01', 'calathea_orbifolia_01_a', 3.7, 13.8, 1.25], ['anthurium_botany_01', 'anthurium_botany_01_a', 4.4, 14.0, 1], ['fern_02', 'fern_02_c', 5.05, 13.75, 1], ['calathea_orbifolia_01', 'calathea_orbifolia_01_b', 5.5, 14.1, 1.2], ['anthurium_botany_01', 'anthurium_botany_01_b', 2.7, 14.2, .8], ['fern_02', 'fern_02_d', 4.05, 14.25, 1], ['fern_02', 'fern_02_a', 6.05, 13.9, 1]]; P.forEach(([f, n, x, z, s], i) => k.model(f, x, FL + .03, z, { n, s, ry: i * 1.7 })); k.model('namaqualand_boulders_01', 3.35, FL, 14.25, { n: 'namaqualand_rocks_01_b', s: .9 }); k.model('namaqualand_boulders_01', 4.8, FL, 14.3, { n: 'namaqualand_rocks_01_a', s: .7, ry: 1 }); k.lamp(3.4, .75, 14.45, .8, { dir: [0, .8, -.6], cone: 80 }); k.lamp(5.2, .75, 14.45, .8, { dir: [0, .8, -.6], cone: 80 });
-    k.at(8.08, 2.0, 13.95, -H, () => art(k, 5, .7, .93));
-    k.curtain('sheer', 'x', 7.35, 8.0, 24.85, FL, CE - .03); k.curtain('sheer', 'x', -1.2, -.75, 24.85, FL, CE - .03);
-    // guest WC: stone monolith basin
-    k.b('stonedark', -3.98, FL, 13.3, -2.0, CE, 13.32); k.rb('travdark', -3.1, FL, 13.35, -2.65, FL + .88, 13.78, .03, { col: 1 }); k.cyl('black', -2.875, FL + .881, FL + .885, 13.57, .15); k.tube('brass', [[-2.875, FL + 1.25, 13.32], [-2.875, FL + 1.25, 13.45], [-2.875, FL + 1.2, 13.5]], .012); k.at(-2.875, FL + 1.65, 13.33, 0, () => { k.disc('mirror', .36); k.ringZ('led', .365, .375); }); k.lamp(-2.875, FL + 1.65, 13.5, .8); k.at(-3.62, FL, 13.32, 0, () => toilet(k)); k.model('potted_plant_04', -2.72, FL + .88, 13.45, {});
     // laundry
     k.b('white', -8.05, FL, 13.32, -4.15, FL + .88, 13.9, { col: 1 }); k.rb('marble', -8.08, FL + .88, 13.32, -4.12, FL + .92, 13.92, .006); for (const x of [-7.6, -6.9]) { k.at(x, FL + .45, 13.905, 0, () => { k.disc('black', .19); k.ringZ('steel', .19, .22); }); } k.b('oak', -8.05, FL + 1.6, 13.32, -4.15, FL + 1.64, 13.62); k.model('wicker_basket_01', -5.6, FL + .92, 13.6, { s: 1.2 }); k.model('wicker_basket_01', -5.0, FL + 1.64, 13.47, { s: 1 }); k.b('white', -8.05, FL + 1.64, 13.32, -6.4, CE - .4, 13.62);
   });
@@ -81,4 +60,4 @@ function outdoor(k) {
   });
   k.in('spa', 'house', () => { k.rb('black', 5.4, FL, 48.55, 5.95, FL + .75, 49.05, .02, { col: 1 }); k.b('bronze', 5.38, FL + .75, 48.53, 5.97, FL + .78, 49.07); k.model('namaqualand_boulders_01', 5.6, FL + .74, 48.8, { n: 'namaqualand_rocks_01_b', s: .5 }); k.model('namaqualand_boulders_01', 5.76, FL + .74, 48.76, { n: 'namaqualand_rocks_01_a', s: .5, ry: 2 }); k.lathe('cedar', 7.6, .95, 50.3, [[0, 0], [.11, 0], [.13, .2], [.12, .2], [.1, .02], [0, .02]]); k.rb('terry', 6.2, 1.4, 50.7, 6.6, 1.5, 51.05, .04); });
 }
-export function furnish(k) { kitchen(k); living(k); suites(k); furnishBelvedere(k); outdoor(k); furnishLodge(k); }
+export function furnish(k) { kitchen(k); furnishLiving(k); laundry(k); suites(k); furnishBelvedere(k); outdoor(k); furnishLodge(k); }

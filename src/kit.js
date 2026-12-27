@@ -25,7 +25,11 @@ export class Kit {
   slab(mat, x0, y0, z0, x1, y1, z1, holes, opt = {}) {
     const xs = [...new Set([x0, x1, ...holes.flatMap(h => [h[0], h[2]])])].sort((a, b) => a - b), zs = [...new Set([z0, z1, ...holes.flatMap(h => [h[1], h[3]])])].sort((a, b) => a - b);
     const inside = (x, z) => x > x0 && x < x1 && z > z0 && z < z1 && !holes.some(h => x > h[0] && x < h[2] && z > h[1] && z < h[3]);
-    for (let j = 0; j < zs.length - 1; j++) { let i = 0; while (i < xs.length - 1) { const mz = (zs[j] + zs[j + 1]) / 2; if (!inside((xs[i] + xs[i + 1]) / 2, mz)) { i++; continue; } let k = i; while (k + 1 < xs.length - 1 && inside((xs[k + 1] + xs[k + 2]) / 2, mz)) k++; this.box(mat, xs[i], y0, zs[j], xs[k + 1], y1, zs[j + 1], opt); i = k + 1; } }
+    for (let j = 0; j < zs.length - 1; j++) { let i = 0; while (i < xs.length - 1) { const mz = (zs[j] + zs[j + 1]) / 2; if (!inside((xs[i] + xs[i + 1]) / 2, mz)) { i++; continue; } let k = i; while (k + 1 < xs.length - 1 && inside((xs[k + 1] + xs[k + 2]) / 2, mz)) k++; const from = this.quads.length; this.box(mat, xs[i], y0, zs[j], xs[k + 1], y1, zs[j + 1], opt);
+      for (const q of this.quads.slice(from)) if (q.v[1] && q.u[0]) { // sides where two pieces meet: draw only the part a hole leaves exposed (q.clip, as fractions along u)
+        const nz = q.u[0] < 0 ? j - 1 : j + 1, X = xs[k + 1] - xs[i]; let a = Infinity, b = -Infinity; for (let c = i; c <= k; c++) if (nz < 0 || nz > zs.length - 2 || !inside((xs[c] + xs[c + 1]) / 2, (zs[nz] + zs[nz + 1]) / 2)) { a = Math.min(a, xs[c]); b = Math.max(b, xs[c + 1]); }
+        const f0 = (a - xs[i]) / X, f1 = (b - xs[i]) / X; q.clip = a > b ? null : q.u[0] < 0 ? [1 - f1, 1 - f0] : [f0, f1]; }
+      i = k + 1; } }
   }
   // ---- free meshes (lit by the probe volume) -------------------------------------
   mesh(mat, geo, opt = {}) { const g = geo.index ? geo.toNonIndexed() : geo; g.applyMatrix4(this.M); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); this.meshes.push({ mat, zone: opt.zone || this.zone, group: opt.group || this.group, geo: g, occ: opt.occ }); return g; }

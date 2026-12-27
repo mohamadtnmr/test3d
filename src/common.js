@@ -1,4 +1,4 @@
-// ARCHITECTURE shared by every plan: street front, open stair, belvedere, caretaker's lodge.
+// ARCHITECTURE shared by every plan: street front, entrance court, open stair, belvedere, caretaker's lodge.
 import { FL, CE, BF } from './levels.js';
 export function street(k) {
   k.in('out', 'base', () => {
@@ -45,4 +45,19 @@ export function lodge(k) { // caretaker's house by the gate: 32 m2 studio with i
     k.in('lodge', 'roof', () => { k.box('ceilw', X0, H - .05, .12, X1, H, 7.18, { f: { top: 0, side: 0 }, col: 0 }); }); k.down(8, H - .05, 1.5, 1.4); k.down(6, H - .05, 1.4, 1.2); k.down(8.2, H - .05, 4, 1.4); k.down(6, H - .05, 5, 1.4);
   });
   k.in('out', 'roof', () => { k.box('fascia', X0 - .7, H, -.3, X1 + .25, 3.2, 7.9, { f: { bottom: 'ceil', top: 'soil' }, col: 0 }); k.strip('z', .4, 7.4, 0, H - .02, X0 - .45, .45, { step: 1.5 }); });
+}
+export function entry(k) {
+  k.in('out', 'base', () => {
+    // floating travertine slabs through gravel
+    for (let i = 0; i < 7; i++) k.box('terrace', .1, -.1, .7 + i * 1.18, 2.3, .07, 1.72 + i * 1.18, { f: { bottom: 0 } });
+    for (let i = 0; i < 2; i++) k.box('terrace', -.2, -.1, 8.95 + i * .42, 2.6, .15 * (i + 1), 9.75 + i * .42, { f: { bottom: 0 } });
+    k.box('terrace', -.55, -.1, 9.79, 2.9, FL, 13, { f: { bottom: 0 } });
+    // reflecting pool
+    const r = { f: { bottom: 0 } }; k.box('stonedark', -9.25, -.3, 8.55, -.55, .42, 8.8, r); k.box('stonedark', -.8, -.3, 8.8, -.55, .42, 12.75, r); k.box('stonedark', -9.25, -.3, 8.8, -.8, .06, 12.75, { f: { bottom: 0, n: 0, s: 0, e: 0, w: 0 } }); k.box('stonedark', -8.6, -.3, 12.75, -.55, .42, 13, r); k.box('river', -9.25, -.3, 12.75, -8.6, .42, 13, r);
+    k.water.push([-9.25, 8.8, -.8, 12.75]);
+    for (const x of [-7.6, -5.4, -3.2]) k.lamp(x, .3, 12.3, 1.6, { dir: [0, .85, .5], cone: 70 });
+    // olive court: raised bed cut from the same travertine
+    k.box('trav', 3.9, -.3, 9.0, 8.1, .5, 9.18, r); k.box('trav', 3.9, -.3, 11.7, 8.1, .5, 11.88, r); k.box('trav', 3.9, -.3, 9.18, 4.08, .5, 11.7, r); k.box('trav', 7.92, -.3, 9.18, 8.1, .5, 11.7, r); k.box('soil', 4.08, .1, 9.18, 7.92, .42, 11.7, { f: { bottom: 0, side: 0 } });
+    k.strip('x', 3.95, 8.05, 0, .02, 8.96, .35); k.lamp(5.2, .6, 11.3, 3.6, { dir: [.15, .9, -.35], cone: 60 }); k.lamp(7.0, .6, 9.6, 3.2, { dir: [-.25, .9, .2], cone: 60 }); k.lamp(6, .6, 12.6, 2.6, { dir: [0, .8, .6], cone: 75 });
+  });
 }
