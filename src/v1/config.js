@@ -1,0 +1,7 @@
+// Plan 1: three suites in a wing along the garden gallery.
+export const NAME = 'Plan 1', SUB = 'One floor, three master suites, 19 × 63 metres';
+export const BOX = { liv: [[-8.2, .45, 13.2], [8.1, 3.75, 25.1], [.4, 1.7, 21.2]], wing: [[-8.3, .45, 32.1], [-1.3, 3.35, 39.0], [-4, 1.7, 36.2], 6.9], bel: [[-4.4, 4.25, 13.2], [6.8, 7, 18.6], [1, 5.7, 16]], lodge: [[4.6, .45, .3], [9.25, 3.1, 7.3], [6.9, 1.6, 4.2]], spa: [[2.2, .45, 47.6], [8.8, 3.1, 52.2], [4.6, 1.6, 50]] }; // room box per zone for parallax-corrected reflections: min, max, capture point, optional repeat along z
+export const INSIDE = [[-8.2, 0, 13.1, 8.1, 4, 25.1], [-8.2, 0, 25, -1.4, 3.4, 46], [-4.4, 4.3, 13.1, 6.8, 9, 18.6], [4.6, 0, .3, 9.4, 3, 7.3]];
+export const GO = { Carport: 'arrival', "Caretaker's lodge": 'lodge', 'Olive court': 'court', Foyer: 'foyer', 'Guest WC': 'wc', Laundry: 'foyer', Kitchen: 'kitchen', Living: 'living', Dining: 'kitchen', 'Master suite 3': 'suite3', 'Master suite 2': 'suite2', 'Primary suite': 'primary', Pool: 'pool', Jacuzzi: 'jacuzzi', 'Sauna & spa': 'spa', 'Fire garden': 'fire', 'Grove (10 m)': 'grove' }; // room -> viewpoint
+export const SHORT = { "Caretaker's lodge": 'Lodge', 'Guest WC': 'WC', 'Master suite 3': 'Suite 3', 'Master suite 2': 'Suite 2', 'Primary suite': 'Primary', 'Sauna & spa': 'Sauna, spa', 'Grove (10 m)': 'Grove, 10 m', 'Olive court': 'Olive court', Laundry: '' }; // plan labels
+export const EXTRA = [['court', 'w', -9.25, 8.8, 8.45, 3.95], ['veranda', '', -1.5, 25.2, 10.4, 3.6]];

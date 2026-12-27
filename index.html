@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Villa sixty-three</title>
+<meta name="claude:search" content="Walkable 3D model of a single-storey luxury villa on a 19 by 63 metre plot: three master suites, sunken living room, pool, jacuzzi, sauna, caretaker's lodge and a ten-metre grove. The visitor walks or orbits the house, jumps between rooms on a floor plan, changes the time of day and lifts the roof off. Architectural walkthrough, house tour, floor plan viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D view of the villa. Drag to look, W A S D to walk."></canvas>
+<div id="veil"></div>
+<div id="hud" hidden>
+  <header><h1 id="place"></h1><p id="here"></p><div id="plans" role="group" aria-label="Layout" hidden></div></header>
+  <nav id="plan" aria-label="Floor plan"></nav>
+  <div id="bar">
+    <div id="views"><button id="prev" aria-label="Previous viewpoint"><svg viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button id="tour">Play tour</button><button id="next" aria-label="Next viewpoint"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6"/></svg></button></div>
+    <div id="times" role="group" aria-label="Time of day"></div>
+    <div id="tools"><button id="planb" aria-expanded="false">Plan</button><button id="roof">Lift roof</button><button id="hide">Hide</button></div>
+  </div>
+  <p id="hint">Drag to look around. Walk with W A S D or the arrow keys, or double-click a spot.</p>
+  <div id="stick" aria-hidden="true"><i></i></div>
+</div>
+<div id="load"><div><h1>Villa sixty-three</h1><p id="sub">One floor, three master suites, 19 × 63 metres</p><div id="lplan"></div><div id="track"><i></i></div><p id="pct">Laying the stone</p></div></div>
+<noscript>This walkthrough needs JavaScript and WebGL 2.</noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
