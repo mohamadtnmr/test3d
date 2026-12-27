@@ -45,7 +45,7 @@ body.bare #hud{opacity:0}body.bare #hud *{pointer-events:none!important}
 #lplan .w{fill:#5fa9a4;stroke:none}#lplan .g{fill:#77875a;stroke:none;opacity:.55}
 #track{height:2px;background:#2b221a2e;width:min(520px,86vw);margin:auto}#track i{display:block;height:100%;width:0;background:#2b221a;transition:width .3s}
 @media(pointer:coarse){#stick{display:block}}
-@media(max-width:820px){header{left:18px;top:16px;right:18px}#bar{left:12px;right:12px;bottom:12px;justify-content:center;gap:6px}button{padding:0 12px;font-size:14px}#plan{right:12px;top:84px;bottom:140px;display:none}#plan.open{display:flex}#hint{left:18px;top:64px;bottom:auto;right:18px}#stick{left:18px;bottom:172px}}
+@media(max-width:820px){header{left:18px;top:16px;right:18px}#bar{left:12px;right:12px;bottom:12px;justify-content:center;gap:6px}button{padding:0 12px;font-size:14px}#plan{right:12px;top:84px;bottom:140px;display:none}#plan.open{display:flex}#hint{left:18px;top:136px;bottom:auto;right:18px}#stick{left:18px;bottom:172px}}
 @media(max-width:560px){#plan{bottom:196px}}
 @media(max-width:400px){button{padding:0 9px}}
 @media(max-height:620px){#plan{top:12px;bottom:84px}}
